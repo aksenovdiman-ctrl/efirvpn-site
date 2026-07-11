@@ -69,6 +69,8 @@ def main() -> int:
     ):
         require("index", index, marker)
 
+    require("index", index, "Импорт не переключает активный сервер")
+
     for marker in (
         'const apiBase = "https://api.efirvpn.ru"',
         'const subscriptionBase = "https://panel.efirvpn.ru/api/sub"',
@@ -166,6 +168,8 @@ def main() -> int:
         "Один личный ключ для Happ, v2rayN, v2rayNG и Shadowrocket",
     ):
         require("app", app, marker)
+
+    require("app", app, "Импорт не переключает активный сервер")
 
     for marker in (
         ".happ-preview-card",

@@ -130,6 +130,11 @@
       title: "Обновите подписку",
       description: "В Happ появится профиль EfirVPN с основной линией Helsinki.",
     },
+    {
+      step: 4,
+      title: "Выберите EfirVPN",
+      description: "Импорт не переключает активный сервер: выберите «Efir Helsinki · Основной» и нажмите подключение.",
+    },
   ]);
 
   const subscriptionOverviewLines = Object.freeze([
