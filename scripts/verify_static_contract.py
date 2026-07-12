@@ -29,6 +29,7 @@ def main() -> int:
     index = read("index.html")
     app = read("app.js")
     styles = read("styles.css")
+    terms = read("terms.html")
     vercel = json.loads(read("vercel.json"))
 
     for marker in (
@@ -72,6 +73,22 @@ def main() -> int:
         require("index", index, marker)
 
     require("index", index, "Импорт не переключает активный сервер")
+    require("index", index, 'href="/terms"')
+
+    for marker in (
+        "Условия использования и оплаты",
+        "Предварительная редакция",
+        "Приём платежей ещё не активирован",
+        'id="payments"',
+        'id="refunds"',
+        'id="acceptable-use"',
+        'id="privacy"',
+        'id="support"',
+        "/paysupport",
+        "Telegram Stars",
+        "не используется как публичная оферта",
+    ):
+        require("terms", terms, marker)
 
     for marker in (
         'const apiBase = "https://api.efirvpn.ru"',
@@ -173,6 +190,14 @@ def main() -> int:
 
     require("app", app, "Импорт не переключает активный сервер")
 
+    terms_rewrite = next(
+        (item for item in vercel.get("rewrites", []) if item.get("source") == "/terms"),
+        None,
+    )
+    if not terms_rewrite or terms_rewrite.get("destination") != "/terms.html":
+        raise SystemExit("INVALID terms rewrite")
+    print("OK vercel /terms -> /terms.html")
+
     for marker in (
         ".happ-preview-card",
         ".happ-actions span",
@@ -237,6 +262,10 @@ def main() -> int:
         for item in vercel.get("rewrites", [])
     }
     expected_rewrites = {
+        (
+            "/terms",
+            "/terms.html",
+        ),
         (
             "/api/remnawave/api/users",
             "https://panel.efirvpn.ru/api/users",
