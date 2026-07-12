@@ -2,6 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
       "source": "/api/remnawave/api/users",
       "destination": "https://panel.efirvpn.ru/api/users"
     },
