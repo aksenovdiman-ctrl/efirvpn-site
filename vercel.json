@@ -1,0 +1,32 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/remnawave/api/users",
+      "destination": "https://panel.efirvpn.ru/api/users"
+    },
+    {
+      "source": "/api/remnawave/api/users/:path*",
+      "destination": "https://panel.efirvpn.ru/api/users/:path*"
+    },
+    {
+      "source": "/api/remnawave/api/sub/:path*",
+      "destination": "https://panel.efirvpn.ru/api/sub/:path*"
+    },
+    {
+      "source": "/api/remnawave/api/subscription-settings",
+      "destination": "https://panel.efirvpn.ru/api/subscription-settings"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/remnawave/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
+      ]
+    }
+  ]
+}
