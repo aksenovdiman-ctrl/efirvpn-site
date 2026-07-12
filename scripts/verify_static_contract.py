@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 
@@ -28,6 +29,7 @@ def main() -> int:
     index = read("index.html")
     app = read("app.js")
     styles = read("styles.css")
+    vercel = json.loads(read("vercel.json"))
 
     for marker in (
         "data-link-telegram",
@@ -229,6 +231,34 @@ def main() -> int:
         "demo-user-key",
     ):
         reject("app display copy", app, blocked)
+
+    rewrites = {
+        (item.get("source"), item.get("destination"))
+        for item in vercel.get("rewrites", [])
+    }
+    expected_rewrites = {
+        (
+            "/api/remnawave/api/users",
+            "https://panel.efirvpn.ru/api/users",
+        ),
+        (
+            "/api/remnawave/api/users/:path*",
+            "https://panel.efirvpn.ru/api/users/:path*",
+        ),
+        (
+            "/api/remnawave/api/sub/:path*",
+            "https://panel.efirvpn.ru/api/sub/:path*",
+        ),
+        (
+            "/api/remnawave/api/subscription-settings",
+            "https://panel.efirvpn.ru/api/subscription-settings",
+        ),
+    }
+    if rewrites != expected_rewrites:
+        raise SystemExit("INVALID Remnawave egress rewrites")
+    if any(destination.endswith(":path*") for source, destination in rewrites if source == "/api/remnawave/:path*"):
+        raise SystemExit("BLOCKED generic Remnawave proxy")
+    print("OK vercel restricted Remnawave egress rewrites")
 
     print("STATIC_CONTRACT_OK")
     return 0
