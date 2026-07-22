@@ -155,102 +155,22 @@
       <div class="auth-shell">
         <div class="auth-head">
           <div>
-            <span>Вход</span>
-            <h2 id="authTitle">Личный кабинет</h2>
+            <span>Сервис</span>
+            <h2 id="authTitle">Технические работы</h2>
           </div>
           <button class="close-button" type="button" data-close-auth aria-label="Закрыть">
             ×
           </button>
         </div>
 
-        <div class="auth-methods" role="tablist" aria-label="Способ входа">
-          <button class="auth-method active" type="button" data-auth-method="telegram">
-            Telegram
-          </button>
-          <button class="auth-method" type="button" data-auth-method="email">Email</button>
-        </div>
-
-        <div class="auth-status is-checking" data-api-status>
-          <span></span>
-          <p data-auth-message>Проверяем доступность кабинета.</p>
-        </div>
-
-        <div class="auth-readiness" data-auth-readiness aria-label="Готовность способов входа">
-          <article data-auth-ready-item="api">
-            <span>API</span>
-            <div>
-              <strong>Кабинет</strong>
-              <small>Проверяем панель</small>
-            </div>
-            <b>...</b>
-          </article>
-          <article data-auth-ready-item="telegram">
-            <span>✈</span>
-            <div>
-              <strong>Telegram</strong>
-              <small>Вход через бота</small>
-            </div>
-            <b>...</b>
-          </article>
-          <article data-auth-ready-item="email">
-            <span>@</span>
-            <div>
-              <strong>Email</strong>
-              <small>Одноразовый код</small>
-            </div>
-            <b>...</b>
-          </article>
-        </div>
-
-        <div class="auth-panel active" data-auth-panel="telegram">
-          <p>
-            Войдите через Telegram-бота. Бот подтвердит ваш аккаунт и вернет вас в
-            личный кабинет.
-          </p>
-          <a
-            class="auth-primary"
-            href="https://t.me/efirvpn_bot?start=login"
-            data-telegram-static
-            target="_blank"
-            rel="noopener noreferrer external"
-            referrerpolicy="no-referrer"
-            >Открыть Telegram</a
-          >
-          <button class="auth-secondary" type="button" data-telegram-login>
-            Войти через Telegram
-          </button>
-        </div>
-
-        <form class="auth-panel" data-auth-panel="email" data-email-auth novalidate>
-          <label>
-            Email
-            <input
-              type="email"
-              name="email"
-              autocomplete="email"
-              inputmode="email"
-              placeholder="name@example.com"
-              required
-            />
-          </label>
-          <button class="auth-primary" type="submit" data-email-submit>Получить код</button>
-          <div class="code-box" data-code-box hidden>
-            <label>
-              Код из письма
-              <input
-                type="text"
-                name="code"
-                inputmode="numeric"
-                autocomplete="one-time-code"
-                maxlength="6"
-                pattern="[0-9]{6}"
-                placeholder="000000"
-              />
-            </label>
-            <button class="auth-secondary" type="button" data-confirm-code>Войти</button>
+        <div class="auth-maintenance" data-auth-maintenance role="status">
+          <span class="auth-maintenance-mark" aria-hidden="true">!</span>
+          <div>
+            <strong>Скоро. Идут технические работы.</strong>
+            <p>Вход в личный кабинет временно недоступен.</p>
           </div>
-          <p class="auth-note">Мы отправим одноразовый код. Пароль не нужен.</p>
-        </form>
+          <button class="auth-primary" type="button" data-close-auth>Понятно</button>
+        </div>
       </div>
     </dialog>
 
