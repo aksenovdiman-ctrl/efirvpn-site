@@ -106,6 +106,7 @@
   const subscriptionBase = "https://panel.efirvpn.ru/api/sub";
   const storageKey = "efirvpn.account.v1";
   const sessionStorageKey = "efirvpn.session.v1";
+  const AUTH_MAINTENANCE = true;
 
   const profileNames = Object.freeze([
     "Efir Helsinki · Основной",
@@ -1368,6 +1369,12 @@
   }
 
   async function checkApiStatus() {
+    if (AUTH_MAINTENANCE) {
+      accountApiReady = false;
+      authCapabilities = { telegram: false, email: false };
+      return false;
+    }
+
     setApiStatus("is-checking", "Проверяем доступность кабинета.");
     accountApiReady = false;
     updateAuthReadiness();
@@ -1433,6 +1440,10 @@
     const wasOpen = authDialog.open;
     if (!authDialog.open) {
       authDialog.showModal();
+    }
+
+    if (AUTH_MAINTENANCE) {
+      return;
     }
 
     setAuthMethod(method);
@@ -1746,6 +1757,13 @@
   }
 
   function openAccount(tab = "overview", skipAuthCheck = false) {
+    if (AUTH_MAINTENANCE) {
+      pendingAccountTab = getSafeTab(tab);
+      leaveAccountView();
+      openAuth();
+      return;
+    }
+
     const safeTab = getSafeTab(tab);
 
     if (!skipAuthCheck && !isAuthenticated) {
@@ -2294,21 +2312,29 @@
     }
   });
 
-  loadStoredAccount();
-  refreshHappManifest().catch(() => {});
-  checkApiStatus();
-
-  if (isAuthenticated) {
-    updateAccountIdentity();
-    refreshApiAccount().catch(() => {
-      explainApiDelay();
-    });
-    if (authLabel) {
-      authLabel.textContent = "Кабинет";
+  if (AUTH_MAINTENANCE) {
+    isAuthenticated = false;
+    leaveAccountView();
+    if (window.location.hash === "#account") {
+      window.history.replaceState(null, "", "#home");
     }
-  }
+  } else {
+    loadStoredAccount();
+    refreshHappManifest().catch(() => {});
+    checkApiStatus();
 
-  if (window.location.hash === "#account") {
-    openAccount("overview");
+    if (isAuthenticated) {
+      updateAccountIdentity();
+      refreshApiAccount().catch(() => {
+        explainApiDelay();
+      });
+      if (authLabel) {
+        authLabel.textContent = "Кабинет";
+      }
+    }
+
+    if (window.location.hash === "#account") {
+      openAccount("overview");
+    }
   }
 })();

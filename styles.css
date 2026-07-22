@@ -628,6 +628,46 @@ h1 {
   line-height: 1;
 }
 
+.auth-maintenance {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 18px;
+  border: 1px solid rgba(255, 196, 87, 0.28);
+  border-radius: var(--radius);
+  background: rgba(255, 196, 87, 0.07);
+}
+
+.auth-maintenance-mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: rgba(255, 196, 87, 0.15);
+  color: #ffc457;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.auth-maintenance strong {
+  display: block;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.auth-maintenance p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.auth-maintenance .auth-primary {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
 .auth-methods {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2630,6 +2670,24 @@ body.account-route main {
   .auth-dialog {
     width: calc(100vw - 12px);
     max-height: calc(100vh - 12px);
+  }
+
+  .auth-shell {
+    padding: 24px 18px;
+  }
+
+  .auth-head h2 {
+    font-size: 32px;
+  }
+
+  .auth-maintenance {
+    grid-template-columns: 40px 1fr;
+    padding: 14px;
+  }
+
+  .auth-maintenance-mark {
+    width: 40px;
+    height: 40px;
   }
 
   .topbar {

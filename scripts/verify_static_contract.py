@@ -35,9 +35,7 @@ def main() -> int:
         "data-link-telegram",
         "data-link-email",
         "data-support-link",
-        "data-auth-readiness",
-        'data-auth-ready-item="telegram"',
-        'data-auth-ready-item="email"',
+        "data-auth-maintenance",
         "data-subscription-next-action",
         "happ-preview-card",
         "happ-actions",
@@ -72,10 +70,12 @@ def main() -> int:
         require("index", index, marker)
 
     require("index", index, "Импорт не переключает активный сервер")
+    require("index", index, "Скоро. Идут технические работы.")
 
     for marker in (
         'const apiBase = "https://api.efirvpn.ru"',
         'const subscriptionBase = "https://panel.efirvpn.ru/api/sub"',
+        "const AUTH_MAINTENANCE = true",
         "hasCurrentAccountApi",
         "authReadinessItems",
         "accountApiReady",
@@ -197,6 +197,7 @@ def main() -> int:
         ".auth-readiness",
         '.auth-readiness article[data-ready-state="ready"]',
         '.auth-readiness article[data-ready-state="pending"]',
+        ".auth-maintenance",
         ".subscription-next-action",
         ".device-profile-list article",
         ".server-list em",
